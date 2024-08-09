@@ -1,0 +1,14 @@
+name: boxbot_humble
+
+services:
+  limo-humble-container:
+    image: theconstructai/boxbot:humble
+    privileged: true
+    network_mode: host
+    container_name: boxbot-humble-container
+    volumes:
+      - /var/lib/theconstruct.rrl/cyclonedds.xml:/var/lib/theconstruct.rrl/cyclonedds.xml
+      - /dev:/dev
+    entrypoint: /ros_entrypoint.sh
+    command: ["ros2", "launch", "tortoisebot_bringup", "bringup.launch.py"]
+    restart: always

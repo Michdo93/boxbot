@@ -1,0 +1,29 @@
+# Stage 1: Build stage
+FROM ros:humble-ros-core AS build
+
+RUN apt-get update && apt-get install -y \
+    python3-colcon-common-extensions \
+    && rm -rf /var/lib/apt/lists/*
+
+# Use /bin/bash for the next RUN command
+SHELL ["/bin/bash", "-c"]
+
+RUN source /ros_entrypoint.sh \
+    && mkdir -p /root/ros2_ws/src \
+    && cd /root/ros2_ws \
+    && colcon build \
+    && rm -rf /root/ros2_ws/src \
+    && source install/setup.bash
+
+FROM ros:humble-ros-core
+
+RUN apt-get update && apt-get install -y \
+    ros-humble-rmw-cyclonedds-cpp \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy built workspace from the build stage
+COPY --from=build /root/ros2_ws /root/ros2_ws
+
+ENTRYPOINT ["/ros_entrypoint.sh"]
+
+
