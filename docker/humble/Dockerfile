@@ -6,6 +6,9 @@ RUN apt-get update && apt-get install -y \
     cmake \
     python3-colcon-common-extensions \
     git \
+    ros-humble-tf2-ros \
+    ros-humble-tf2-geometry-msgs \
+    libboost-all-dev \
     && rm -rf /var/lib/apt/lists/*
 
 # Use /bin/bash for the next RUN command
@@ -15,6 +18,13 @@ RUN source /ros_entrypoint.sh \
     && mkdir -p /root/ros2_ws/src \
     && cd /root/ros2_ws/src \
     && git clone https://bitbucket.org/theconstructcore/boxbot.git \
+    && git clone https://github.com/YDLIDAR/YDLidar-SDK.git \
+    && git clone https://github.com/AlexKaravaev/csm.git \
+    && mkdir YDLidar-SDK/build \
+    && cd YDLidar-SDK/build \
+    && cmake .. \
+    && make \
+    && make install \
     && cd /root/ros2_ws \
     && colcon build \
     && rm -rf /root/ros2_ws/src \

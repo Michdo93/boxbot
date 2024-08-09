@@ -9,6 +9,9 @@ services:
     volumes:
       - /var/lib/theconstruct.rrl/cyclonedds.xml:/var/lib/theconstruct.rrl/cyclonedds.xml
       - /dev:/dev
+    environment:
+      - RMW_IMPLEMENTAION=rmw_cyclonedds_cpp
+      - CYCLONEDDS_URI=/var/lib/theconstruct.rrl/cyclonedds.xml
     entrypoint: /ros_entrypoint.sh
-    command: ["ros2", "launch", "tortoisebot_bringup", "bringup.launch.py"]
+    command: ["ros2", "launch", "boxbot_bringup", "bringup.launch.py", "robot_name:=boxbot_1"]
     restart: always
