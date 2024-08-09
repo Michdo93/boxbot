@@ -1,0 +1,6 @@
+# config.yaml
+camera_node:
+  ros__parameters:
+    width: 320
+    height: 240
+    robot_name: boxbot_1
