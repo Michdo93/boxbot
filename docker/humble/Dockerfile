@@ -34,11 +34,15 @@ FROM ros:humble-ros-core
 
 RUN apt-get update && apt-get install -y \
     ros-humble-rmw-cyclonedds-cpp \
-    && rm -rf /var/lib/apt/lists/*
+    ros-humble-xacro \
+    ros-humble-robot-state-publisher \
+    ros-humble-camera-ros \
+    python3-pip \
+    && rm -rf /var/lib/apt/lists/* \
+    && pip install RPi.GPIO 
 
 # Copy built workspace from the build stage
 COPY --from=build /root/ros2_ws /root/ros2_ws
 
 ENTRYPOINT ["/ros_entrypoint.sh"]
-
 
