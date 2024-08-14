@@ -19,16 +19,16 @@ class GripperService(Node):
         self.get_logger().info("Gripper Service has been started")
 
     def gripper_callback(self, request, response):
-        if request.data:  # if True, open the gripper
+        if request.data:  # if True, close the gripper
             self.p.ChangeDutyCycle(90)  # 90 degrees
             time.sleep(0.5)
             response.success = True
-            response.message = "Gripper opened"
-        else:  # if False, close the gripper
+            response.message = "Gripper closed"
+        else:  # if False, open the gripper
             self.p.ChangeDutyCycle(10)  # 0 degrees
             time.sleep(0.5)
             response.success = True
-            response.message = "Gripper closed"
+            response.message = "Gripper opened"
         return response
 
 
