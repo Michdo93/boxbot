@@ -1,17 +1,20 @@
 name: boxbot_humble
 
 services:
-  limo-humble-container:
+  boxbot-humble-container:
     image: theconstructai/boxbot:humble
+    pull_policy: always
     privileged: true
     network_mode: host
     container_name: boxbot-humble-container
     volumes:
-      - /var/lib/theconstruct.rrl/cyclonedds.xml:/var/lib/theconstruct.rrl/cyclonedds.xml
+      #- /var/lib/theconstruct.rrl/cyclonedds.xml:/var/lib/theconstruct.rrl/cyclonedds.xml
       - /dev:/dev
+      - ./ros_entrypoint.sh:/ros_entrypoint.sh
+        #      - ./bringup.launch.xml:/root/ros2_ws/install/boxbot_bringup/share/boxbot_bringup/launch/bringup.launch.xml        
     environment:
       - RMW_IMPLEMENTAION=rmw_cyclonedds_cpp
       - CYCLONEDDS_URI=/var/lib/theconstruct.rrl/cyclonedds.xml
     entrypoint: /ros_entrypoint.sh
-    command: ["ros2", "launch", "boxbot_bringup", "bringup.launch.py", "robot_name:=boxbot_1"]
+    command: ["ros2", "launch", "boxbot_bringup", "bringup.launch.xml", "robot_name:=boxbot_2"]
     restart: always
