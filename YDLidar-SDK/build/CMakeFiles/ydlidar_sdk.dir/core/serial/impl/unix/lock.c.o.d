@@ -1,7 +1,7 @@
 CMakeFiles/ydlidar_sdk.dir/core/serial/impl/unix/lock.c.o: \
- /home/rodrigo/git-repo/boxbot/YDLidar-SDK/core/serial/impl/unix/lock.c \
+ /home/user/simulation_ws/src/boxbot/YDLidar-SDK/core/serial/impl/unix/lock.c \
  /usr/include/stdc-predef.h \
- /home/rodrigo/git-repo/boxbot/YDLidar-SDK/core/serial/impl/unix/lock.h \
+ /home/user/simulation_ws/src/boxbot/YDLidar-SDK/core/serial/impl/unix/lock.h \
  /usr/include/linux/types.h /usr/include/x86_64-linux-gnu/asm/types.h \
  /usr/include/asm-generic/types.h /usr/include/asm-generic/int-ll64.h \
  /usr/include/x86_64-linux-gnu/asm/bitsperlong.h \

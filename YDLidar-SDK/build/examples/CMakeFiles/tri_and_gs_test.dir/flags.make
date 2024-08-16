@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/c++
 CXX_DEFINES = 
 
-CXX_INCLUDES = -I/home/rodrigo/git-repo/boxbot/YDLidar-SDK/. -I/home/rodrigo/git-repo/boxbot/YDLidar-SDK/core -I/home/rodrigo/git-repo/boxbot/YDLidar-SDK/src -I/home/rodrigo/git-repo/boxbot/YDLidar-SDK -I/home/rodrigo/git-repo/boxbot/YDLidar-SDK/.. -I/home/rodrigo/git-repo/boxbot/YDLidar-SDK/build/examples
+CXX_INCLUDES = -I/home/user/simulation_ws/src/boxbot/YDLidar-SDK/. -I/home/user/simulation_ws/src/boxbot/YDLidar-SDK/core -I/home/user/simulation_ws/src/boxbot/YDLidar-SDK/src -I/home/user/simulation_ws/src/boxbot/YDLidar-SDK -I/home/user/simulation_ws/src/boxbot/YDLidar-SDK/.. -I/home/user/simulation_ws/src/boxbot/YDLidar-SDK/build/examples
 
 CXX_FLAGS =  -std=c++11 -fPIC -std=c++11
 

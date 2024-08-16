@@ -1,4 +1,4 @@
-# Install script for directory: /home/rodrigo/git-repo/boxbot/YDLidar-SDK/core/base
+# Install script for directory: /home/user/simulation_ws/src/boxbot/YDLidar-SDK/core/base
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
