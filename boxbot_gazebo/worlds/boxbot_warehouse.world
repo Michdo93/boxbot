@@ -1,6 +1,20 @@
 <?xml version="1.0" ?>
 <sdf version="1.4">
   <world name="boxbot_warehouse_world">
+    <!-- Big light on top -->
+    <light name="top_light" type="directional">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 7 0 0 0</pose>
+      <diffuse>1 1 1 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <attenuation>
+        <range>100</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>0 0 -1</direction>
+    </light>
 
     <!-- Floor -->
     <include>
@@ -57,21 +71,21 @@
     <include>
       <uri>model://grasping_cube</uri>
       <name>grasping_cube_3</name>
-      <pose>0.5 0.73 0 0 0</pose>
+      <pose>0.5 0.0 0 0 0</pose>
     </include>
 
     <!-- Grasping cube -->
     <include>
       <uri>model://grasping_cube</uri>
       <name>grasping_cube_4</name>
-      <pose>1.24 0.69 0 0 0</pose>
+      <pose>0.75 0.0 0 0 0</pose>
     </include>
 
     <!-- Grasping cube -->
     <include>
       <uri>model://grasping_cube</uri>
       <name>grasping_cube_5</name>
-      <pose>-0.21 0.7 0 0 0</pose>
+      <pose>-0.5 0.0 0 0 0</pose>
     </include>
 
 
