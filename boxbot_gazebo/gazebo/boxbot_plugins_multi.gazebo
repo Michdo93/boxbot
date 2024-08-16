@@ -5,34 +5,46 @@
 
 <xacro:macro name="boxbot_plugins" params="robot_name">
 
+	<!-- Gripper ROS 2 control plugin -->
+	<!-- <gazebo>
+		<plugin name="${robot_name}_gripper_ros2_control" filename="libgazebo_ros2_control.so">
+			<ros>
+				<namespace>${robot_name}</namespace>
+			</ros>
+			<robot_param>${robot_name}_robot_description</robot_param>
+			<robot_param_node>${robot_name}_robot_state_publisher</robot_param_node>
+			<parameters>$(find boxbot_gazebo)/config/gripper_controller_${robot_name}.yaml</parameters>
+		</plugin>
+	</gazebo> -->
+
 	<!-- Differential drive plugin for gazebo -->
 	<gazebo>
-	<plugin name='${robot_name}_diff_drive' filename='libgazebo_ros_diff_drive.so'>
-		<ros>
-            <namespace>${robot_name}</namespace>
-            <argument>--ros-args --remap /cmd_vel:=/${robot_name}/cmd_vel /odom:=/${robot_name}/odom</argument>
-		</ros>
+		<plugin name='${robot_name}_diff_drive' filename='libgazebo_ros_diff_drive.so'>
+			<ros>
+				<namespace>${robot_name}</namespace>
+				<argument>--ros-args --remap /cmd_vel:=/${robot_name}/cmd_vel /odom:=/${robot_name}/odom</argument>
+			</ros>
 
-		<!-- wheels -->
-		<left_joint>${robot_name}_motor_left</left_joint>
-		<right_joint>${robot_name}_motor_right</right_joint>
+			<!-- wheels -->
+			<left_joint>${robot_name}_motor_left</left_joint>
+			<right_joint>${robot_name}_motor_right</right_joint>
 
-		<!-- kinematics -->
-		<wheel_separation>0.17186</wheel_separation>
-		<wheel_diameter>0.065</wheel_diameter>
+			<!-- kinematics -->
+			<wheel_separation>0.17186</wheel_separation>
+			<wheel_diameter>0.065</wheel_diameter>
 
-		<!-- limits -->
-		<max_wheel_torque>20</max_wheel_torque>
-		<max_wheel_acceleration>1.0</max_wheel_acceleration>
+			<!-- limits -->
+			<max_wheel_torque>20</max_wheel_torque>
+			<max_wheel_acceleration>1.0</max_wheel_acceleration>
 
-		<!-- output -->
-		<publish_odom>true</publish_odom>
-		<publish_odom_tf>true</publish_odom_tf>
-		<publish_wheel_tf>true</publish_wheel_tf>
+			<!-- output -->
+			<publish_odom>true</publish_odom>
+			<publish_odom_tf>true</publish_odom_tf>
+			<publish_wheel_tf>true</publish_wheel_tf>
 
-		<odometry_frame>${robot_name}_odom</odometry_frame>
-		<robot_base_frame>${robot_name}_base_link</robot_base_frame>
-	</plugin>
+			<odometry_frame>${robot_name}_odom</odometry_frame>
+			<robot_base_frame>${robot_name}_base_link</robot_base_frame>
+		</plugin>
 	</gazebo>
 
 
@@ -71,7 +83,10 @@
 			<frame_name>${robot_name}_lidar</frame_name>
 			</plugin>
 		</sensor>
-		</gazebo>
+	</gazebo>
+
+
+
 
 	<!--  ##########  CAMERA PLUGIN  ##########  -->
 

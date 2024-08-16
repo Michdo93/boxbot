@@ -3,6 +3,16 @@
   
   <xacro:macro name="boxbot_body" params="robot_name">
     
+	<!-- Define the dummy root link -->
+	<link name="${robot_name}_dummy_root"/>
+
+
+	<!-- Connect your original root link to the dummy root link -->
+	<joint name="${robot_name}_dummy_root_to_${robot_name}_base_link" type="fixed">
+		<parent link="${robot_name}_dummy_root"/>
+		<child link="${robot_name}_base_link"/>
+		<!-- Include the inertia properties here -->
+	</joint>
 
     <link name="${robot_name}_base_link">
 		<inertial>
@@ -278,6 +288,133 @@
 		<parent link="${robot_name}_base_link"/>
 		<child link="${robot_name}_camera"/>
 	</joint>
+
+	<joint name="${robot_name}_base_to_gripper" type="fixed">
+		<origin rpy="0 0 -1.57" xyz="0.07 0.0 0.03"/>
+		<parent link="${robot_name}_base_link"/>
+		<child link="${robot_name}_support_link"/>
+	</joint>
+
+    <!-- Support Link -->
+    <link name="${robot_name}_support_link">
+		<inertial>
+			<mass value="0.03"/>
+			<inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>			
+		</inertial>
+		<visual>
+		  <origin xyz="0 0 0" rpy="0 0 0"/>
+		  <geometry>
+			<box size="0.07 0.01 0.01"/>
+		  </geometry>
+		</visual>
+		<collision>
+			<origin xyz="0 0 0" rpy="0 0 0"/>
+			<geometry>
+			  <box size="0.07 0.01 0.01"/>
+			</geometry>  
+		</collision>
+	</link>
+  
+	<!-- Gripper Link 1 -->
+	<link name="${robot_name}_gripper_link_1">
+		<inertial>
+			<mass value="0.03"/>
+			<inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>			
+		</inertial>
+		<visual>
+		  <origin xyz="0.025 0.05 0" rpy="0 0 1.57"/>
+		  <geometry>
+			<box size="0.09 0.01 0.01"/>
+		  </geometry>
+		</visual>
+		<!-- <collision>
+			<origin xyz="0.025 0.05 0" rpy="0 0 1.57"/>
+			<geometry>
+			  <box size="0.09 0.01 0.01"/>
+			</geometry>			  
+		</collision> -->
+	</link>
+  
+	<!-- Gripper Link 2 -->
+	<link name="${robot_name}_gripper_link_2">
+		<inertial>
+			<mass value="0.03"/>
+			<inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>			
+		</inertial>
+		<visual>
+		  <origin xyz="-0.025 0.05 0" rpy="0 0 1.57"/>
+		  <geometry>
+			<box size="0.09 0.01 0.01"/>
+		  </geometry>
+		</visual>
+		<!-- <collision>
+			<origin xyz="-0.025 0.05 0" rpy="0 0 1.57"/>
+			<geometry>
+			  <box size="0.09 0.01 0.01"/>
+			</geometry>			  
+		</collision> -->
+	</link>
+  
+	<!-- Prismatic Joint -->
+	<joint name="${robot_name}_prismatic_joint" type="prismatic">
+		<parent link="${robot_name}_support_link"/>
+		<child link="${robot_name}_gripper_link_1"/>
+		<origin xyz="0 0 0" rpy="0 0 0"/>
+		<axis xyz="1 0 0"/>
+		<limit lower="-0.04" upper="0.04" effort="1.0" velocity="1.0"/>
+		<dynamics damping="0.1"/>
+	</joint>
+  
+	<!-- Prismatic Joint -->
+	<joint name="${robot_name}_prismatic_joint_2" type="prismatic">
+		<mimic joint="${robot_name}_prismatic_joint" multiplier="-1" offset="0"/>
+		<parent link="${robot_name}_support_link"/>
+		<child link="${robot_name}_gripper_link_2"/>
+		<origin xyz="0 0 0" rpy="0 0 0"/>
+		<axis xyz="1 0 0"/>
+		<limit lower="-0.04" upper="0.04" effort="1.0" velocity="1.0"/>
+		<dynamics damping="0.1"/>
+	</joint>
+
+	<ros2_control name="GazeboSystem" type="system">
+		<hardware>
+		  <plugin>gazebo_ros2_control/GazeboSystem</plugin>
+		</hardware>
+		<joint name="${robot_name}_prismatic_joint">
+			<command_interface name="position">
+			<!-- <param name="min">-1</param>
+			<param name="max">1</param> -->
+		  	</command_interface>
+		  	<state_interface name="position">
+				<param name="initial_value">0.0</param>
+		  	</state_interface>
+		  	<state_interface name="velocity"/>
+		  	<state_interface name="effort"/>
+		</joint>
+		<joint name="${robot_name}_prismatic_joint_2" mimic="true">
+			<param name="mimic">${robot_name}_prismatic_joint</param>
+			<param name="multiplier">-1</param>
+			<command_interface name="position"/>
+			<state_interface name="position">
+				<param name="initial_value">0.0</param>
+		  	</state_interface>
+			<state_interface name="effort"/>
+			<state_interface name="velocity"/>
+		</joint>
+	</ros2_control> 
+
+	<!-- Gripper ROS 2 control plugin -->
+	<!-- <gazebo>
+		<plugin name="${robot_name}_gripper_ros2_control" filename="libgazebo_ros2_control.so">
+			<ros>
+				<namespace>${robot_name}</namespace>
+			</ros>
+			<robot_param>${robot_name}_robot_description</robot_param>
+			<robot_param_node>${robot_name}_robot_state_publisher</robot_param_node>
+			<parameters>$(find boxbot_gazebo)/config/gripper_controller_${robot_name}.yaml</parameters>
+		</plugin>
+	</gazebo> -->
+
 
 
   </xacro:macro>
