@@ -1,6 +1,6 @@
 [submodule "attach_gazebo"]
 	path = attach_gazebo
-	url = git@bitbucket.org:theconstructcore/attach_gazebo.git
+	url = https://bitbucket.org/theconstructcore/attach_gazebo.git
 [submodule "csm"]
 	path = csm
-	url = git@github.com:AlexKaravaev/csm.git
+	url = https://github.com/AlexKaravaev/csm.git
