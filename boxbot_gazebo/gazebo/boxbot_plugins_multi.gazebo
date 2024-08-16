@@ -90,7 +90,7 @@
 
 	<!--  ##########  CAMERA PLUGIN  ##########  -->
 
-<!--
+
   <gazebo reference="${robot_name}_camera">
     <sensor type="camera" name="${robot_name}_camera">
       <update_rate>30.0</update_rate>
@@ -113,11 +113,10 @@
       </camera>
       <plugin name="${robot_name}_camera_controller" filename="libgazebo_ros_camera.so">
         <ros>
-                <namespace>${robot_name}</namespace>
+			<namespace>/</namespace>
         </ros>
         <alwaysOn>true</alwaysOn>
         <updateRate>0.0</updateRate>
-        <cameraName>${robot_name}_camera</cameraName>
         <imageTopicName>image_raw</imageTopicName>
         <cameraInfoTopicName>camera_info</cameraInfoTopicName>
         <frameName>${robot_name}_camera</frameName>
@@ -130,7 +129,7 @@
       </plugin>
     </sensor>
   </gazebo>
--->
+
 </xacro:macro>
 
 </robot>
