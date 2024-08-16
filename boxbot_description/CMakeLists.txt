@@ -12,7 +12,7 @@ find_package(ament_cmake REQUIRED)
 # find_package(<dependency> REQUIRED)
 
 install(
-  DIRECTORY launch models
+  DIRECTORY launch models rviz
   DESTINATION share/${PROJECT_NAME}
 )
 
