@@ -2,7 +2,7 @@
 <sdf version="1.4">
   <world name="boxbot_warehouse_world">
     <!-- Big light on top -->
-    <light name="top_light" type="directional">
+    <!-- <light name="top_light" type="directional">
       <cast_shadows>true</cast_shadows>
       <pose>0 0 7 0 0 0</pose>
       <diffuse>1 1 1 1</diffuse>
@@ -14,7 +14,7 @@
         <quadratic>0.001</quadratic>
       </attenuation>
       <direction>0 0 -1</direction>
-    </light>
+    </light> -->
 
     <!-- Floor -->
     <include>
@@ -28,13 +28,18 @@
     <scene>
         <shadows>false</shadows>
     </scene>
-  
+
     <gui fullscreen='0'>
-        <camera name='user_camera'>
+        <!-- <camera name='user_camera'>
             <pose>-2.7613 -4.29898 3.33134 0 0.5854 0.8986</pose>
             <view_controller>orbit</view_controller>
             <projection_type>perspective</projection_type>
-        </camera>
+        </camera> -->
+        <camera name='user_camera'>
+            <pose>-1.32074 -0.835409 1.17499 -0 0.655643 0.364194</pose>
+            <view_controller>orbit</view_controller>
+            <projection_type>perspective</projection_type>
+      </camera>
     </gui>
   
     <physics type="ode">
