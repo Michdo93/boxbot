@@ -1,0 +1,3 @@
+[submodule "attach_gazebo"]
+	path = attach_gazebo
+	url = git@bitbucket.org:theconstructcore/attach_gazebo.git
