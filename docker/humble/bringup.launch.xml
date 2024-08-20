@@ -31,6 +31,10 @@
         <arg name="robot_name" value="$(var robot_name)"/>
     </include>
 
+    <!-- Gripper server node -->
+    <node pkg="boxbot_firmware" exec="gripper_ss.py" name="gripper_server_node" output="screen">
+    </node>
+
     <!-- Battery simulator -->
     <!-- <include file="$(find-pkg-share boxbot_rmf_utils)/launch/start_battery.launch.xml">
         <arg name="robot_name" value="$(var robot_name)"/>

@@ -11,7 +11,8 @@ services:
       #- /var/lib/theconstruct.rrl/cyclonedds.xml:/var/lib/theconstruct.rrl/cyclonedds.xml
       - /dev:/dev
       - ./ros_entrypoint.sh:/ros_entrypoint.sh
-        #      - ./bringup.launch.xml:/root/ros2_ws/install/boxbot_bringup/share/boxbot_bringup/launch/bringup.launch.xml        
+      - ./bringup.launch.xml:/root/ros2_ws/install/boxbot_bringup/share/boxbot_bringup/launch/bringup.launch.xml       
+      - ./gripper_ss.py:/root/ros2_ws/install/boxbot_firmware/lib/boxbot_firmware/gripper_ss.py 
     environment:
       - RMW_IMPLEMENTAION=rmw_cyclonedds_cpp
       - CYCLONEDDS_URI=/var/lib/theconstruct.rrl/cyclonedds.xml
