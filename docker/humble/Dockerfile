@@ -20,6 +20,7 @@ RUN source /ros_entrypoint.sh \
     && git clone https://bitbucket.org/theconstructcore/boxbot.git \
     && git clone https://github.com/YDLIDAR/YDLidar-SDK.git \
     && git clone https://github.com/AlexKaravaev/csm.git \
+    && rm -rf /root/ros2_ws/src/boxbot/YDLidar-SDK \
     && mkdir YDLidar-SDK/build \
     && cd YDLidar-SDK/build \
     && cmake .. \
@@ -36,7 +37,7 @@ RUN apt-get update && apt-get install -y \
     ros-humble-rmw-cyclonedds-cpp \
     ros-humble-xacro \
     ros-humble-robot-state-publisher \
-    ros-humble-camera-ros \
+    ros-humble-v4l2-camera \
     python3-pip \
     && rm -rf /var/lib/apt/lists/* \
     && pip install RPi.GPIO 

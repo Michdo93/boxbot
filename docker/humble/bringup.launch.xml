@@ -17,9 +17,8 @@
     </include>
 
     <!-- Raspberry Pi camera -->
-    <!-- <include file="$(find-pkg-share boxbot_bringup)/launch/camera.launch.py">
-        <arg name="robot_name" value="$(var robot_name)"/>
-    </include> -->
+    <node pkg="v4l2_camera" exec="v4l2_camera_node" name="v4l2_camera_node" output="screen">
+    </node>
    
     <!-- YD Lidar X2 -->
     <include file="$(find-pkg-share ydlidar_ros2_driver)/launch/ydlidar_multi.launch.py">
