@@ -9,7 +9,7 @@
                 <arg name="z_spawn" value="0.0"/>
                 <arg name="roll_spawn" value="0.0"/>
                 <arg name="pitch_spawn" value="0.0"/>
-                <arg name="yaw_spawn" value="1.52"/>
+                <arg name="yaw_spawn" value="0.0"/>
         </include>
         <!-- <include file="$(find-pkg-share tortoisebot_rmf_utils)/launch/start_battery.launch.xml">
                 <arg name="robot_name" value="boxbot_1"/>
