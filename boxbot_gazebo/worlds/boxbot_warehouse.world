@@ -2,7 +2,7 @@
 <sdf version="1.4">
   <world name="boxbot_warehouse_world">
     <!-- Big light on top -->
-    <light name="top_light" type="directional">
+    <!-- <light name="top_light" type="directional">
       <cast_shadows>true</cast_shadows>
       <pose>0 0 7 0 0 0</pose>
       <diffuse>1 1 1 1</diffuse>
@@ -14,7 +14,7 @@
         <quadratic>0.001</quadratic>
       </attenuation>
       <direction>0 0 -1</direction>
-    </light>
+    </light> -->
 
     <!-- Floor -->
     <include>
@@ -28,13 +28,18 @@
     <scene>
         <shadows>false</shadows>
     </scene>
-  
+
     <gui fullscreen='0'>
-        <camera name='user_camera'>
+        <!-- <camera name='user_camera'>
             <pose>-2.7613 -4.29898 3.33134 0 0.5854 0.8986</pose>
             <view_controller>orbit</view_controller>
             <projection_type>perspective</projection_type>
-        </camera>
+        </camera> -->
+        <camera name='user_camera'>
+            <pose>-1.32074 -0.835409 1.17499 -0 0.655643 0.364194</pose>
+            <view_controller>orbit</view_controller>
+            <projection_type>perspective</projection_type>
+      </camera>
     </gui>
   
     <physics type="ode">
@@ -58,13 +63,18 @@
         </ode>
     </physics>
 
-
+    <!-- BotBox environment (walls and floor) -->
+    <include>
+      <uri>model://botbox_env</uri>
+      <name>boxbot_env</name>
+      <pose>0 -0.1 0.015 0 0 0</pose>
+    </include>
 
     <!-- Image on the Floor -->
-    <include>
+    <!-- <include>
         <uri>model://image_floor</uri>
-        <pose>0 -0.08 0.005 0 0 0</pose> <!-- Adjust the pose if needed -->
-    </include>
+        <pose>0 -0.08 0.005 0 0 0</pose> 
+    </include> -->
 
 
     <!-- Grasping cube -->
@@ -93,29 +103,29 @@
     <include>
       <uri>model://image_trailer_dock</uri>
       <name>image_trailer_dock_3</name>
-      <pose>1.0 0.8 0.12 1.57 0 0</pose>
+      <pose>1.0 0.87 0.15 1.57 0 0</pose>
     </include>
 
     <!-- Image: trailer dock 2 -->
     <include>
       <uri>model://image_trailer_dock</uri>
       <name>image_trailer_dock_2</name>
-      <pose>0.25 0.8 0.12 1.57 0 0</pose>
+      <pose>0.28 0.87 0.15 1.57 0 0</pose>
     </include>
 
     <!-- Image: trailer dock 1 -->
     <include>
       <uri>model://image_trailer_dock</uri>
       <name>image_trailer_dock_1</name>
-      <pose>-0.45 0.8 0.12 1.57 0 0</pose>
+      <pose>-0.39 0.87 0.15 1.57 0 0</pose>
     </include>
    
     <!-- Image: walls -->
-    <include>
+    <!-- <include>
       <uri>model://walls</uri>
       <name>image_walls</name>
       <pose>0.18 -0.08 -1.1440 0 0 0</pose>
-    </include>
+    </include> -->
 
     
     <plugin name="gazebo_ros_state" filename="libgazebo_ros_state.so">
