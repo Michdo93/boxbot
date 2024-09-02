@@ -8,7 +8,7 @@ services:
     network_mode: host
     container_name: boxbot-humble-container
     volumes:
-      #- /var/lib/theconstruct.rrl/cyclonedds.xml:/var/lib/theconstruct.rrl/cyclonedds.xml
+      - /var/lib/theconstruct.rrl/cyclonedds.xml:/var/lib/theconstruct.rrl/cyclonedds.xml
       - /dev:/dev
       - ./ros_entrypoint.sh:/ros_entrypoint.sh
       - ./bringup.launch.xml:/root/ros2_ws/install/boxbot_bringup/share/boxbot_bringup/launch/bringup.launch.xml       
@@ -17,5 +17,5 @@ services:
       - RMW_IMPLEMENTAION=rmw_cyclonedds_cpp
       - CYCLONEDDS_URI=/var/lib/theconstruct.rrl/cyclonedds.xml
     entrypoint: /ros_entrypoint.sh
-    command: ["ros2", "launch", "boxbot_bringup", "bringup.launch.xml", "robot_name:=boxbot_2"]
+    command: ["ros2", "launch", "boxbot_bringup", "bringup.launch.xml", "robot_name:=boxbot_1"]
     restart: always
