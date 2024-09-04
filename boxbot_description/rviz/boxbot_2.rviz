@@ -81,6 +81,10 @@ Visualization Manager:
           Value: true
         boxbot_2_support_link:
           Value: true
+        boxbot_2_wheel_left:
+          Value: true
+        boxbot_2_wheel_right:
+          Value: true
       Marker Scale: 0.5
       Name: TF
       Show Arrows: true
@@ -105,6 +109,10 @@ Visualization Manager:
               boxbot_2_lidar_motorend:
                 {}
             boxbot_2_support_link:
+              {}
+            boxbot_2_wheel_left:
+              {}
+            boxbot_2_wheel_right:
               {}
       Update Interval: 0
       Value: true
@@ -193,12 +201,12 @@ Visualization Manager:
         Durability Policy: Volatile
         History Policy: Keep Last
         Reliability Policy: Reliable
-        Value: /image_raw
+        Value: /image_raw/compressed
       Value: true
   Enabled: true
   Global Options:
     Background Color: 48; 48; 48
-    Fixed Frame: boxbot_2_odom
+    Fixed Frame: boxbot_2_base_link
     Frame Rate: 30
   Name: root
   Tools:
@@ -256,10 +264,10 @@ Visualization Manager:
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Pitch: 0.5697973966598511
+      Pitch: 1.5697963237762451
       Target Frame: <Fixed Frame>
       Value: XYOrbit (rviz_default_plugins)
-      Yaw: 4.177389144897461
+      Yaw: 3.61238694190979
     Saved: ~
 Window Geometry:
   Displays:
