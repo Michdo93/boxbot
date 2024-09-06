@@ -91,7 +91,7 @@
 
 
   <gazebo reference="${robot_name}_camera">
-    <sensor type="camera" name="${robot_name}_camera">
+    <sensor type="camera" name="${robot_name}">
       <update_rate>30.0</update_rate>
       <camera name="${robot_name}_head">
         <horizontal_fov>1.3962634</horizontal_fov>
