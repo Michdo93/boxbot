@@ -15,8 +15,8 @@
                 <arg name="robot_name" value="boxbot_1"/>
         </include> -->
 
-
+<!-- 
         <node pkg="attach_gazebo" exec="attach_gazebo_node" output="screen">
-        </node>
+        </node> -->
 
 </launch>
