@@ -1,18 +1,12 @@
 <?xml version="1.0" ?>
 <robot name="boxbot_body" xmlns:xacro="http://ros.org/wiki/xacro">
   
+  <!-- Define the constant pi -->
+  <xacro:property name="PI" value="3.141592653589793" />
+
   <xacro:macro name="boxbot_body" params="robot_name">
     
-	<!-- Define the dummy root link -->
-	<link name="${robot_name}_dummy_root"/>
-
-
-	<!-- Connect your original root link to the dummy root link -->
-	<joint name="${robot_name}_dummy_root_to_${robot_name}_base_link" type="fixed">
-		<parent link="${robot_name}_dummy_root"/>
-		<child link="${robot_name}_base_link"/>
-		<!-- Include the inertia properties here -->
-	</joint>
+	
 
     <link name="${robot_name}_base_link">
 		<inertial>
@@ -287,6 +281,16 @@
 		<origin rpy="0 0 0" xyz="0.061 0.0 0.11515"/>
 		<parent link="${robot_name}_base_link"/>
 		<child link="${robot_name}_camera"/>
+	</joint>
+
+	<link name="${robot_name}_camera_sensor">
+		
+	</link>
+
+	<joint name="${robot_name}_Rigid10" type="fixed">
+		<origin rpy="${-PI/2} 0 ${-PI/2}" xyz="0 0 0"/>
+		<parent link="${robot_name}_camera"/>
+		<child link="${robot_name}_camera_sensor"/>
 	</joint>
 
 
