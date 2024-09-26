@@ -27,7 +27,7 @@ def generate_launch_description():
 
     # Timer action to delay the launch of the second XML file
     delay_second_launch = TimerAction(
-        period=10.0, actions=[launch_second_action]  # Delay in seconds
+        period=3.0, actions=[launch_second_action]  # Delay in seconds
     )
 
     # Create and return the launch description
