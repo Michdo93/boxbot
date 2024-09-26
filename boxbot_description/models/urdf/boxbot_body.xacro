@@ -176,6 +176,27 @@
 		</collision>
 	</link>
 
+	<link name="${robot_name}_gripper">
+		<inertial>
+			<origin rpy="0 0 0" xyz="-1.2613740557063325e-17 4.204580185687775e-18 0.00500000000000006"/>
+			<mass value="0.040152630360403944"/>
+			<inertia ixx="1.1e-05" ixy="0.0" ixz="0.0" iyy="1.1e-05" iyz="-0.0" izz="2.2e-05"/>
+		</inertial>
+		<visual>
+			<origin rpy="0 0 0" xyz="0.0 0.0 0.0"/>
+			<geometry>
+                <mesh filename="$(find boxbot_description)/models/meshes/LG-NS-gripper.dae" scale="1.0 1.0 1.0"/>
+     		</geometry>
+			<material name="black"/>
+		</visual>
+		<collision>
+			<origin rpy="0 0 0" xyz="0.0 0.0 0.0"/>
+			<geometry>
+                <mesh filename="$(find boxbot_description)/models/meshes/LG-NS-gripper.dae" scale="1.0 1.0 1.0"/>
+			</geometry>
+		</collision>
+	</link>
+
 	<link name="${robot_name}_lidar">
 	</link>
 
@@ -282,6 +303,13 @@
 		<parent link="${robot_name}_base_link"/>
 		<child link="${robot_name}_camera"/>
 	</joint>
+
+	<joint name="${robot_name}_gripper" type="fixed">
+		<origin rpy="0 0 1.57" xyz="0.1 0.0 0.01"/>
+		<parent link="${robot_name}_base_link"/>
+		<child link="${robot_name}_gripper"/>
+	</joint>
+	
 
 	<link name="${robot_name}_camera_sensor">
 		
