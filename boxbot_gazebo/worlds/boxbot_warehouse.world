@@ -2,7 +2,7 @@
 <sdf version="1.4">
   <world name="boxbot_warehouse_world">
     <!-- Big light on top -->
-    <!-- <light name="top_light" type="directional">
+    <light name="top_light" type="directional">
       <cast_shadows>true</cast_shadows>
       <pose>0 0 7 0 0 0</pose>
       <diffuse>1 1 1 1</diffuse>
@@ -14,16 +14,49 @@
         <quadratic>0.001</quadratic>
       </attenuation>
       <direction>0 0 -1</direction>
-    </light> -->
+    </light>
+
+    <!-- New light at ground level pointing horizontally -->
+    <light name="side_light" type="directional">
+      <cast_shadows>true</cast_shadows>
+      <pose>-1.2 0.2 1.01 0 0 0</pose> <!-- Position on the ground -->
+      <diffuse>0.5 0.5 0.5 1</diffuse> <!-- Adjust the color/intensity as needed -->
+      <specular>0.1 0.1 0.1 1</specular>
+      <attenuation>
+        <range>50</range> <!-- Adjust range as needed -->
+        <constant>1.0</constant>
+        <linear>0.0</linear>
+        <quadratic>0.0</quadratic>
+      </attenuation>
+      <!-- Pointing along the X-axis -->
+      <direction>1 0 0</direction>
+    </light>
+
+    <!-- New light at ground level pointing horizontally -->
+    <light name="side_light_2" type="directional">
+      <cast_shadows>true</cast_shadows>
+      <pose>0.6 -0.9 0.3 0 0 0</pose> <!-- Position on the ground -->
+      <diffuse>0.5 0.5 0.5 1</diffuse> <!-- Adjust the color/intensity as needed -->
+      <specular>0.1 0.1 0.1 1</specular>
+      <attenuation>
+        <range>50</range> <!-- Adjust range as needed -->
+        <constant>1.0</constant>
+        <linear>0.0</linear>
+        <quadratic>0.0</quadratic>
+      </attenuation>
+      <!-- Pointing along the Y-axis -->
+      <direction>0 1 0</direction>
+    </light>
+
 
     <!-- Floor -->
     <include>
       <uri>model://ground_plane</uri>
     </include>
 
-    <include>
+    <!-- <include>
         <uri>model://sun</uri>
-      </include>
+    </include> -->
   
     <scene>
         <shadows>false</shadows>
@@ -36,7 +69,10 @@
             <projection_type>perspective</projection_type>
         </camera> -->
         <camera name='user_camera'>
-            <pose>-1.32074 -0.835409 1.17499 -0 0.655643 0.364194</pose>
+            <!-- Nav2 rosject -->
+            <!-- <pose>-1.65646 0.140164 1.12116 0 0.891643 0.008195</pose> --> 
+            <!-- perception & grasping rosject -->
+            <pose>0.505 -1.511 1.756 0 0.952 1.54</pose>
             <view_controller>orbit</view_controller>
             <projection_type>perspective</projection_type>
       </camera>
@@ -95,7 +131,7 @@
     <include>
       <uri>model://grasping_cube</uri>
       <name>grasping_cube_5</name>
-      <pose>-0.4 0.0 0 0 0</pose>
+      <pose>-0.5 0.12 0 0 0</pose>
     </include>
 
 
