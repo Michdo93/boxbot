@@ -1,6 +1,22 @@
 <?xml version="1.0" ?>
 <sdf version="1.4">
   <world name="boxbot_warehouse_world">
+
+    <gui fullscreen='1'>
+        <!-- <camera name='user_camera'>
+            <pose>-2.7613 -4.29898 3.33134 0 0.5854 0.8986</pose>
+            <view_controller>orbit</view_controller>
+            <projection_type>perspective</projection_type>
+        </camera> -->
+        <camera name='gzclient_camera'>
+            <!-- Nav2 rosject -->
+            <!-- <pose>-1.65646 0.140164 1.12116 0 0.891643 0.008195</pose> --> 
+            <!-- perception & grasping rosject -->
+            <pose>0.505 -1.511 1.756 0 0.952 1.54</pose>
+            <view_controller>orbit</view_controller>
+            <projection_type>perspective</projection_type>
+      </camera>
+    </gui>
     <!-- Big light on top -->
     <light name="top_light" type="directional">
       <cast_shadows>true</cast_shadows>
@@ -62,21 +78,7 @@
         <shadows>false</shadows>
     </scene>
 
-    <gui fullscreen='0'>
-        <!-- <camera name='user_camera'>
-            <pose>-2.7613 -4.29898 3.33134 0 0.5854 0.8986</pose>
-            <view_controller>orbit</view_controller>
-            <projection_type>perspective</projection_type>
-        </camera> -->
-        <camera name='user_camera'>
-            <!-- Nav2 rosject -->
-            <!-- <pose>-1.65646 0.140164 1.12116 0 0.891643 0.008195</pose> --> 
-            <!-- perception & grasping rosject -->
-            <pose>0.505 -1.511 1.756 0 0.952 1.54</pose>
-            <view_controller>orbit</view_controller>
-            <projection_type>perspective</projection_type>
-      </camera>
-    </gui>
+
   
     <physics type="ode">
         <real_time_update_rate>1000.0</real_time_update_rate>
