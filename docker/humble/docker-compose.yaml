@@ -13,6 +13,7 @@ services:
       - ./ros_entrypoint.sh:/ros_entrypoint.sh
       - ./bringup.launch.xml:/root/ros2_ws/install/boxbot_bringup/share/boxbot_bringup/launch/bringup.launch.xml       
       - ./gripper_ss.py:/root/ros2_ws/install/boxbot_firmware/lib/boxbot_firmware/gripper_ss.py 
+      - ./gripper_as.py:/root/ros2_ws/install/boxbot_firmware/lib/boxbot_firmware/gripper_as.py 
       - ./differential_multi.py:/root/ros2_ws/install/boxbot_firmware/lib/boxbot_firmware/differential_multi.py
     environment:
       - RMW_IMPLEMENTAION=rmw_cyclonedds_cpp
