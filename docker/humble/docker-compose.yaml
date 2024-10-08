@@ -1,12 +1,12 @@
-name: boxbot_humble
+name: tortoisebot_humble
 
 services:
-  boxbot-humble-container:
-    image: theconstructai/boxbot:humble
+  tortoisebot-humble-container:
+    image: theconstructai/tortoisebot:humble
     pull_policy: always
     privileged: true
     network_mode: host
-    container_name: boxbot-humble-container
+    container_name: tortoisebot-humble-container
     volumes:
       - /var/lib/theconstruct.rrl/cyclonedds.xml:/var/lib/theconstruct.rrl/cyclonedds.xml
       - /dev:/dev
@@ -18,5 +18,5 @@ services:
       - RMW_IMPLEMENTAION=rmw_cyclonedds_cpp
       - CYCLONEDDS_URI=/var/lib/theconstruct.rrl/cyclonedds.xml
     entrypoint: /ros_entrypoint.sh
-    command: ["ros2", "launch", "boxbot_bringup", "bringup.launch.xml", "robot_name:=boxbot_2"]
+    command: ["ros2", "launch", "boxbot_bringup", "bringup.launch.xml", "robot_name:=tortoisebot_1"]
     restart: always

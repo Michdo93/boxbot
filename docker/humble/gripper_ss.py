@@ -27,7 +27,7 @@ class GripperService(Node):
             response.success = True
             response.message = "Gripper closed"
         else:  # if False, open the gripper
-            self.p.ChangeDutyCycle(10)  # 0 degrees
+            self.p.ChangeDutyCycle(45)  # 0 degrees
             time.sleep(0.5)
             response.success = True
             response.message = "Gripper opened"
