@@ -13,9 +13,10 @@ services:
       - ./ros_entrypoint.sh:/ros_entrypoint.sh
       - ./bringup.launch.xml:/root/ros2_ws/install/boxbot_bringup/share/boxbot_bringup/launch/bringup.launch.xml       
       - ./gripper_ss.py:/root/ros2_ws/install/boxbot_firmware/lib/boxbot_firmware/gripper_ss.py 
+      - ./differential_multi.py:/root/ros2_ws/install/boxbot_firmware/lib/boxbot_firmware/differential_multi.py
     environment:
       - RMW_IMPLEMENTAION=rmw_cyclonedds_cpp
       - CYCLONEDDS_URI=/var/lib/theconstruct.rrl/cyclonedds.xml
     entrypoint: /ros_entrypoint.sh
-    command: ["ros2", "launch", "boxbot_bringup", "bringup.launch.xml", "robot_name:=boxbot_1"]
+    command: ["ros2", "launch", "boxbot_bringup", "bringup.launch.xml", "robot_name:=boxbot_2"]
     restart: always
