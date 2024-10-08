@@ -39,6 +39,7 @@ RUN apt-get update && apt-get install -y \
     ros-humble-robot-state-publisher \
     ros-humble-v4l2-camera \
     ros-humble-image-transport-plugins \
+    ros-humble-control-msgs \
     python3-pip \
     && rm -rf /var/lib/apt/lists/* \
     && pip install RPi.GPIO 
